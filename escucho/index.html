@@ -4,22 +4,32 @@
   <meta charset="UTF-8">
   <title>Escucho · Albertina C</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300..700&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg: #ffffff;
       --text: #111111;
       --muted: #777777;
-      --link-hover: #B33820;
+      --border: #e0e0e0;
+      --accent: #B33820;
+      --surface: #f7f6f3;
+      --shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-hover: 0 12px 30px rgba(0,0,0,0.18);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      padding: 2.5rem 1.4rem 3rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      padding: 2.5rem 1.4rem 4rem;
+      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
@@ -29,142 +39,246 @@
 
     main {
       width: 100%;
-      max-width: 780px;
+      max-width: 860px;
     }
 
-    header {
-      margin-bottom: 2rem;
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    .site-header {
+      margin-bottom: 2.4rem;
+      text-align: center;
     }
 
-    header h1 {
-      margin: 0 0 0.4rem;
-      font-size: 1.9rem;
-      font-weight: 600;
-    }
-
-    header p {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--link-hover);
-      text-decoration: underline;
-    }
-
-    .escucho {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.6rem;
-    }
-
-    .escucho h2 {
-      margin: 0 0 0.6rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .escucho img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
+    .site-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      line-height: 1.2;
       margin-bottom: 0.6rem;
-      background: #f0f0f0;
     }
 
-    .item-title {
-      margin: 0 0 0.2rem;
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .item-meta {
-      margin: 0 0 0.4rem;
-      font-size: 0.82rem;
+    .site-tagline {
+      font-size: 0.92rem;
       color: var(--muted);
-    }
-
-    .item-text {
-      margin: 0;
-      font-size: 0.93rem;
-      color: #333333;
+      font-style: italic;
     }
 
     .back-link {
-      margin-top: 2.2rem;
-      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 2.4rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    @media (max-width: 720px) {
-      body {
-        padding: 2rem 1rem 2.5rem;
-      }
+    .back-link:hover { text-decoration: underline; }
 
-      header h1 {
-        font-size: 1.6rem;
-      }
+    .escucho {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
 
-      .escucho {
-        grid-template-columns: 1fr;
-      }
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
 
-      .escucho img {
-        max-width: 320px;
-      }
+    .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.7rem;
+    }
+
+    .item-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-top: 0.8rem;
+    }
+
+    .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .card {
+      display: block;
+    }
+
+    .cover {
+      position: relative;
+      display: block;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card:hover .cover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Disco: tapa con un vinilo que asoma al pasar el cursor */
+    .disc-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .vinyl {
+      position: absolute;
+      top: 4%;
+      left: 4%;
+      width: 92%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--accent) 0 14%, #111 14.5% 16%, transparent 16.5%),
+        repeating-radial-gradient(circle, #1a1a1a 0 2px, #262626 3px 4px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      transition: transform 400ms ease;
+    }
+
+    .disc-stage .cover {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3px;
+    }
+
+    .card:hover .vinyl {
+      transform: translateX(14%) rotate(40deg);
+    }
+
+    .card:hover .disc-stage .cover {
+      transform: translateX(-4%);
+    }
+
+    /* Podcast */
+    .cover-podcast {
+      width: 100%;
+      max-width: 200px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+    }
+
+    /* Radio: logo circular, más chico, con punto "en vivo" */
+    .radio-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cover-radio {
+      flex-shrink: 0;
+      width: 88px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+    }
+
+    .radio-row .item-title {
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .live::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live::before { animation: none; }
+      .vinyl, .cover { transition: none; }
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 2rem 1rem 3rem; }
+      .site-title { font-size: 1.7rem; }
+      .escucho { grid-template-columns: 1fr; }
+      .cover-podcast { max-width: 160px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header>
-      <h1>Escucho</h1>
-      <p>Un disco, un podcast y una radio que tengo en rotación.</p>
+    <header class="site-header">
+      <h1 class="site-title">Escucho</h1>
+      <p class="site-tagline">Un disco, un podcast y una radio que tengo en rotación.</p>
     </header>
 
     <section class="escucho">
-      <div>
-        <h2>Disco</h2>
-        <img src="portada-disco.webp" alt="Portada del disco David Gilmour" loading="lazy">
-        <p class="item-title">
-          <a href="https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI" target="_blank" rel="noopener noreferrer">David Gilmour</a>
-        </p>
-        <p class="item-meta">David Gilmour · 1978</p>
+      <div class="col">
+        <a class="card" href="https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI" target="_blank" rel="noopener noreferrer">
+          <p class="label">Disco</p>
+          <div class="disc-stage">
+            <span class="vinyl" aria-hidden="true"></span>
+            <span class="cover">
+              <img src="portada-disco.webp" alt="Portada del disco David Gilmour" loading="lazy">
+            </span>
+          </div>
+          <p class="item-title">David Gilmour</p>
+          <p class="item-meta">David Gilmour · 1978</p>
+        </a>
       </div>
 
-      <div>
-        <h2>Podcast</h2>
-        <img src="portada-podcast.webp" alt="Imagen del podcast Radiolab" loading="lazy">
-        <p class="item-title">
-          <a href="https://open.spotify.com/show/2hmkzUtix0qTqvtpPcMzEL" target="_blank" rel="noopener noreferrer">Radiolab</a>
-        </p>
-        <p class="item-meta">WNYC Studios · Ciencia e historias</p>
-      </div>
+      <div class="col">
+        <a class="card" href="https://open.spotify.com/show/2hmkzUtix0qTqvtpPcMzEL" target="_blank" rel="noopener noreferrer">
+          <p class="label">Podcast</p>
+          <span class="cover cover-podcast">
+            <img src="portada-podcast.webp" alt="Imagen del podcast Radiolab" loading="lazy">
+          </span>
+          <p class="item-title">Radiolab</p>
+          <p class="item-meta">WNYC Studios · Ciencia e historias</p>
+        </a>
 
-      <div>
-        <h2>Radio</h2>
-        <img src="portada-radio.webp" alt="Logo de FIP" loading="lazy">
-        <p class="item-title">
-          <a href="https://www.radiofrance.fr/fip" target="_blank" rel="noopener noreferrer">FIP</a>
-        </p>
-        <p class="item-meta">Radio France · en vivo</p>
+        <a class="card" href="https://www.radiofrance.fr/fip" target="_blank" rel="noopener noreferrer">
+          <p class="label">Radio</p>
+          <div class="radio-row">
+            <span class="cover cover-radio">
+              <img src="portada-radio.webp" alt="Logo de FIP" loading="lazy">
+            </span>
+            <div>
+              <p class="item-title">FIP</p>
+              <p class="item-meta">Radio France</p>
+              <span class="live">en vivo</span>
+            </div>
+          </div>
+        </a>
       </div>
     </section>
 
-    <p class="back-link">
-      ← <a href="../">Inicio</a>
-    </p>
+    <a href="../" class="back-link">← Volver a Mesa de entrada</a>
   </main>
 </body>
 </html>
