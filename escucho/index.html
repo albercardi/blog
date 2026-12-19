@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Escucho · Albertina C</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #777777;
+      --link-hover: #B33820;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.4rem 3rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      display: flex;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .escucho {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .escucho h2 {
+      margin: 0 0 0.6rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .escucho img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      margin-bottom: 0.6rem;
+      background: #f0f0f0;
+    }
+
+    .item-title {
+      margin: 0 0 0.2rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .item-meta {
+      margin: 0 0 0.4rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .item-text {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #333333;
+    }
+
+    .back-link {
+      margin-top: 2.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 2rem 1rem 2.5rem;
+      }
+
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      .escucho {
+        grid-template-columns: 1fr;
+      }
+
+      .escucho img {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Escucho</h1>
+      <p>Un disco, un podcast y una radio que tengo en rotación.</p>
+    </header>
+
+    <section class="escucho">
+      <div>
+        <h2>Disco</h2>
+        <img src="portada-disco.webp" alt="Portada del disco David Gilmour" loading="lazy">
+        <p class="item-title">
+          <a href="https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI" target="_blank" rel="noopener noreferrer">David Gilmour</a>
+        </p>
+        <p class="item-meta">David Gilmour · 1978</p>
+      </div>
+
+      <div>
+        <h2>Podcast</h2>
+        <img src="portada-podcast.webp" alt="Imagen del podcast Radiolab" loading="lazy">
+        <p class="item-title">
+          <a href="https://open.spotify.com/show/2hmkzUtix0qTqvtpPcMzEL" target="_blank" rel="noopener noreferrer">Radiolab</a>
+        </p>
+        <p class="item-meta">WNYC Studios · Ciencia e historias</p>
+      </div>
+
+      <div>
+        <h2>Radio</h2>
+        <img src="portada-radio.webp" alt="Logo de FIP" loading="lazy">
+        <p class="item-title">
+          <a href="https://www.radiofrance.fr/fip" target="_blank" rel="noopener noreferrer">FIP</a>
+        </p>
+        <p class="item-meta">Radio France · en vivo</p>
+      </div>
+    </section>
+
+    <p class="back-link">
+      ← <a href="../">Volver a Mesa de entrada</a>
+    </p>
+  </main>
+</body>
+</html>
