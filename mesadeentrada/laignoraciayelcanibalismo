@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reflexión sobre la ignorancia y el canibalismo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #777777;
+      --link-hover: #B33820;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2.5rem 1.4rem 3rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      display: flex;
+      justify-content: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    header {
+      margin-bottom: 1.8rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.9rem;
+      font-weight: 600;
+    }
+
+    .post-meta {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    article p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .back-link {
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 1.8rem 1.1rem 2.5rem;
+      }
+
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Reflexión sobre la ignorancia y el canibalismo</h1>
+      <p class="post-meta">27 de agosto de 2025 · Notas personales</p>
+    </header>
+
+    <article>
+      <p>
+        Aprendí que la <strong>agnotología</strong> es el estudio de la ignorancia producida deliberadamente para influir en individuos o sociedades con intereses políticos, económicos o culturales. Entendiendo la ignorancia no solo como la ausencia de conocimiento sino como una ignorancia activa: la información está, pero es negada o distorsionada. No solo eso, también es celebrada, presentándose como algo virtuoso, rebelde o tal vez auténtico, y levantando banderas sin vergüenza, como en los discursos de terraplanismo o los de antivacunas.
+        [<a href="https://cenital.com/la-ignorancia-jactanciosa/" target="_blank" rel="noopener noreferrer">1</a>]
+      </p>
+
+      <p>
+        Ahora, ¿por qué ocurre esto? Los motivos son muchos, pero no tan distantes unos de otros. El núcleo son las crisis sociales, políticas, económicas o sanitarias (pandemia). En las crisis, las instituciones se debilitan y esa ignorancia activa empieza a tomar fuerza. Se polarizan las ideas y los medios de (no)comunicación las refuerzan y difunden en tiempo récord, pero ellos también pueden terminar siendo cuestionados por falta o manipulación de verdad.
+      </p>
+
+      <p>
+        Ahora, ¿qué pasa cuando esa transformación es colectiva? Imaginemos un grupo de hombres que naufraga y se ve en la necesidad de practicar el canibalismo para sobrevivir. Si alguien les hubiese planteado en tierra la disyuntiva entre comer carne humana y morir, sin duda todos habrían elegido morir. Ahora bien, el hombre que en tierra elegía la muerte y el que en el mar acaba devorando a sus compañeros, ¿son la misma persona? Lo son, pero el caos, la falta de un liderazgo, de un proyecto en común, "los transforma" y los lleva a ese canibalismo social.
+      </p>
+
+      <p>
+        Sin embargo, lo peor de esta crisis social es que puede plantearnos como salida el fascismo. El fascismo capitaliza esa fragmentación, esos miedos y desilusiones, y surge como respuesta autoritaria a una sociedad partida y debilitada. Hay, pues, una tercera pregunta: ¿cómo se hace para mantener el "autocontrol" colectivo? Hay que encontrar una tercera vía entre el canibalismo y la muerte. ¿Y qué es lo contrario de un naufragio? Un puerto.
+        [<a href="https://elpais.com/opinion/2025-08-15/una-transformacion-molecular-hacia-el-canibalismo.html" target="_blank" rel="noopener noreferrer">2</a>]
+      </p>
+    </article>
+
+    <p class="back-link">
+      ← <a href="../">Volver al inicio</a>
+    </p>
+  </main>
+</body>
+</html>
