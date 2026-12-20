@@ -148,7 +148,7 @@
     .bar { height: 14px; margin: 6px 0 2px; }
     .bar div { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--navy) 0 8px, transparent 8px 10px); }
 
-    .crop { height: 300px; overflow: hidden; }
+    .crop { height: 250px; overflow: hidden; }
     #embed-iframe { display: block; width: 100%; }
 
     .note { font-size: 11px; margin-top: 4px; color: #404040; }
@@ -274,28 +274,34 @@
     // Los que no tienen link se ven en gris y el reproductor las saltea.
     const TRACKS = [
  {
-  "title": "David Gilmour",
-  "artist": "David Gilmour",
-  "year": "1978",
-  "link": "https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI"
+  "title": "My 21st Century Blues",
+  "artist": "RAYE",
+  "year": "2023",
+  "link": "https://open.spotify.com/album/3U8n8LzBx2o9gYXvvNq4uH"
  },
  {
-  "title": "Gettin' Around",
-  "artist": "Dexter Gordon",
-  "year": "1966",
-  "link": "https://open.spotify.com/album/1kKp5dSbveAtH9KmuGP6z9"
+  "title": "BULLY",
+  "artist": "Kanye West",
+  "year": "2026",
+  "link": "https://open.spotify.com/album/5poA9SAx0Xiz1cf17fWBLS"
  },
  {
-  "title": "Careless Love",
-  "artist": "Madeleine Peyroux",
-  "year": "2004",
-  "link": "https://open.spotify.com/album/6uM6gYQpvDk8mF1GMy4uPs"
+  "title": "If Words Were Flowers",
+  "artist": "Curtis Harding",
+  "year": "2021",
+  "link": "https://open.spotify.com/album/0msliOKoJh1aYmcpuEoBn2"
  },
  {
-  "title": "Acoustic Sessions",
-  "artist": "Liam Gallagher",
-  "year": "2020",
-  "link": "https://open.spotify.com/album/7ysbA7zuaHU2AA7ybLdYd9"
+  "title": "Tentacoli (Original Soundtrack) [Expanded Edition]",
+  "artist": "Stelvio Cipriani",
+  "year": "2026",
+  "link": "https://open.spotify.com/album/4XiTvRfin0q6dI9Ervhs93"
+ },
+ {
+  "title": "Fresh Blood",
+  "artist": "Matthew E. White",
+  "year": "2015",
+  "link": "https://open.spotify.com/album/1lxuiXUOuREZ0ezwM0t2RS"
  },
  {
   "title": "Paradise Now",
@@ -304,64 +310,34 @@
   "link": "https://open.spotify.com/album/6Yzu9wAkkxRUpEGyVpun81"
  },
  {
-  "title": "Dans cent ans",
-  "artist": "Flavien Berger",
-  "year": "2023",
-  "link": "https://open.spotify.com/album/5GbVEUDKSF372hQLZMcbUb"
+  "title": "Brahms: Trio Op. 114. Robert & Clara Schumann: Romances",
+  "artist": "Tabea Zimmermann",
+  "year": "2026",
+  "link": "https://open.spotify.com/album/3Kv8fdFGiNIUMxGuNi0Ytx"
  },
  {
-  "title": "Flowers",
-  "artist": "Durand Jones & The …",
+  "title": "Careless Love",
+  "artist": "Madeleine Peyroux",
+  "year": "2004",
+  "link": "https://open.spotify.com/album/6uM6gYQpvDk8mF1GMy4uPs"
+ },
+ {
+  "title": "Scarlatti",
+  "artist": "Domenico Scarlatti",
   "year": "2025",
-  "link": "https://open.spotify.com/album/7zyILGPU1W58PNTgEgRNvO"
+  "link": "https://open.spotify.com/album/22ymRxA2Y5m0pXAqEPVVj3"
  },
  {
-  "title": "Camelot",
-  "artist": "Jennifer Castle",
-  "year": "2024",
-  "link": "https://open.spotify.com/album/6qUilAlub4QjgEXjxMwQaS"
+  "title": "Sea of Noise",
+  "artist": "St. Paul & The Broken Bones",
+  "year": "2016",
+  "link": "https://open.spotify.com/album/2fRc3TJSXKXGFdnmcm17p2"
  },
  {
-  "title": "Weirdo",
-  "artist": "Emma-Jean Thackray",
-  "year": "2025",
-  "link": "https://open.spotify.com/album/1VMIAyfBq7OQN5XTgkV1p8"
- },
- {
-  "title": "A Matter of Time",
-  "artist": "Laufey",
-  "year": "2025",
-  "link": "https://open.spotify.com/album/5rMOCuiWWbEBcHaKM69Hmv"
- },
- {
-  "title": "Darling Blue",
-  "artist": "Marcus King",
-  "year": "2025",
-  "link": "https://open.spotify.com/album/138Q5IZhEaKn49iENE1U3A"
- },
- {
-  "title": "Younger Now",
-  "artist": "Miley Cyrus",
-  "year": "2017",
-  "link": "https://open.spotify.com/album/5xG9gJcs9ut3qDWezHUlsX"
- },
- {
-  "title": "Sains et saufs",
-  "artist": "Zaz",
-  "year": "2025",
-  "link": "https://open.spotify.com/album/1M3DBg5gnXZB4P80Iagl01"
- },
- {
-  "title": "folklore",
-  "artist": "Taylor Swift",
-  "year": "2020",
-  "link": "https://open.spotify.com/album/2fenSS68JI1h4Fo296JfGr"
- },
- {
-  "title": "World Music Radio",
-  "artist": "Jon Batiste",
-  "year": "2023",
-  "link": "https://open.spotify.com/album/0cX1ODY38Nd2LuijmfuSjF"
+  "title": "There's Nothing But Space, Man!",
+  "artist": "Sam Ryder",
+  "year": "2022",
+  "link": "https://open.spotify.com/album/2n0ez0hSIrItwkVxDKXHlO"
  }
 ];
 
