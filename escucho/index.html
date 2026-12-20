@@ -2,283 +2,453 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Escucho · Albertina C</title>
+  <title>Albertina C · Discos que escuché en 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300..700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #111111;
-      --muted: #777777;
-      --border: #e0e0e0;
-      --accent: #B33820;
-      --surface: #f7f6f3;
-      --shadow: 0 2px 8px rgba(0,0,0,0.08);
-      --shadow-hover: 0 12px 30px rgba(0,0,0,0.18);
+      --desk: #008080;
+      --face: #c0c0c0;
+      --hi: #ffffff;
+      --lo: #808080;
+      --dk: #000000;
+      --navy: #000080;
+      --navy-2: #1084d0;
+      --lcd-bg: #000000;
+      --lcd: #00ff66;
+      --ui: Tahoma, "MS Sans Serif", Verdana, Geneva, sans-serif;
+      --mono: "Courier New", Courier, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      padding: 2.5rem 1.4rem 4rem;
-      font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      display: flex;
-      justify-content: center;
-    }
-
-    main {
-      width: 100%;
-      max-width: 860px;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--accent); }
-
-    .site-header {
-      margin-bottom: 2.4rem;
-      text-align: center;
-    }
-
-    .site-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 2.2rem;
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 0.6rem;
-    }
-
-    .site-tagline {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 2.4rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .back-link:hover { text-decoration: underline; }
-
-    .escucho {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 2.2rem;
-      align-items: start;
-    }
-
-    .col {
+      min-height: 100vh;
+      font-family: var(--ui);
+      font-size: 13px;
+      background: var(--desk);
+      color: var(--dk);
       display: flex;
       flex-direction: column;
-      gap: 2rem;
     }
 
-    .label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.7rem;
-    }
-
-    .item-title {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.35rem;
-      line-height: 1.25;
-      margin-top: 0.8rem;
-    }
-
-    .item-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .card {
-      display: block;
-    }
-
-    .cover {
+    .desktop {
+      flex: 1;
       position: relative;
-      display: block;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      transition: transform 250ms ease, box-shadow 250ms ease;
-    }
-
-    .cover img {
-      display: block;
+      padding: 28px 16px 70px;
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      grid-template-areas: "cd list" "sp list";
+      gap: 22px 28px;
+      align-content: start;
+      justify-content: center;
+      max-width: 860px;
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      margin: 0 auto;
     }
 
-    .card:hover .cover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
+    .win {
+      background: var(--face);
+      border: 2px solid;
+      border-color: var(--hi) var(--dk) var(--dk) var(--hi);
+      box-shadow: inset -1px -1px 0 var(--lo), inset 1px 1px 0 #dfdfdf, 6px 6px 0 rgba(0,0,0,0.3);
+      padding: 3px;
     }
 
-    /* Disco: tapa con un vinilo que asoma al pasar el cursor */
-    .disc-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
+    .win.cd { grid-area: cd; }
+    .win.sp { grid-area: sp; }
+    .win.list { grid-area: list; align-self: start; }
+
+    .tbar {
+      background: linear-gradient(90deg, var(--navy), var(--navy-2));
+      color: #fff;
+      font-weight: 700;
+      padding: 3px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
     }
 
-    .vinyl {
-      position: absolute;
-      top: 4%;
-      left: 4%;
-      width: 92%;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, var(--accent) 0 14%, #111 14.5% 16%, transparent 16.5%),
-        repeating-radial-gradient(circle, #1a1a1a 0 2px, #262626 3px 4px);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-      transition: transform 400ms ease;
+    .tbar .ctl { display: flex; gap: 2px; }
+
+    .tbar .ctl b {
+      width: 16px; height: 14px;
+      background: var(--face);
+      color: #000;
+      font-size: 10px;
+      line-height: 11px;
+      text-align: center;
+      border: 1px solid;
+      border-color: var(--hi) var(--dk) var(--dk) var(--hi);
     }
 
-    .disc-stage .cover {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 3px;
+    .menu { display: flex; gap: 14px; padding: 2px 6px; }
+    .menu span:first-letter { text-decoration: underline; }
+
+    .pane { padding: 8px; }
+
+    .sunk {
+      border: 2px solid;
+      border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+      background: #fff;
     }
 
-    .card:hover .vinyl {
-      transform: translateX(14%) rotate(40deg);
+    .lcd {
+      background: var(--lcd-bg);
+      color: var(--lcd);
+      font-family: var(--mono);
+      border: 2px solid;
+      border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .card:hover .disc-stage .cover {
-      transform: translateX(-4%);
+    .lcd .big { font-size: 34px; font-weight: 700; letter-spacing: 2px; }
+    .lcd .st { font-size: 12px; text-transform: uppercase; opacity: 0.55; text-align: right; }
+    .lcd .st.on { opacity: 1; }
+
+    .btns { display: flex; gap: 3px; margin: 8px 0; }
+
+    .btn {
+      flex: 1;
+      height: 28px;
+      background: var(--face);
+      font-family: var(--ui);
+      font-size: 13px;
+      cursor: pointer;
+      border: 2px solid;
+      border-color: var(--hi) var(--dk) var(--dk) var(--hi);
+      box-shadow: inset -1px -1px 0 var(--lo);
     }
 
-    /* Podcast */
-    .cover-podcast {
-      width: 100%;
-      max-width: 200px;
-      aspect-ratio: 1 / 1;
-      border-radius: 14px;
-    }
+    .btn:active { border-color: var(--dk) var(--hi) var(--hi) var(--dk); box-shadow: inset 1px 1px 0 var(--lo); padding-top: 2px; }
+    .btn:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
 
-    /* Radio: logo circular, más chico, con punto "en vivo" */
-    .radio-row {
+    .row { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+    .row label { width: 48px; }
+    .row .field { flex: 1; min-width: 0; padding: 2px 4px; font-family: var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    
+    .btn.open {
+      flex: 1;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      justify-content: center;
+      color: #000;
+      text-decoration: none;
     }
 
-    .cover-radio {
-      flex-shrink: 0;
-      width: 88px;
-      aspect-ratio: 1 / 1;
-      border-radius: 50%;
+    .btn.open[aria-disabled="true"] { color: #808080; pointer-events: none; }
+
+    .bar { height: 14px; margin: 6px 0 2px; }
+    .bar div { height: 100%; width: 0; background: repeating-linear-gradient(90deg, var(--navy) 0 8px, transparent 8px 10px); }
+
+    #embed-iframe { display: block; width: 100%; }
+
+    .note { font-size: 11px; margin-top: 4px; color: #404040; }
+
+    .notepad { padding: 0; }
+
+    .lines {
+      list-style: none;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 6px 4px;
+      max-height: 520px;
+      overflow-y: auto;
     }
 
-    .radio-row .item-title {
-      margin-top: 0;
-      font-size: 1.15rem;
+    .line {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: #000;
+      text-align: left;
+      padding: 0 6px;
+      cursor: pointer;
     }
 
-    .live {
-      display: inline-flex;
+    .line .n { width: 2.4em; flex-shrink: 0; color: #404040; }
+    .line .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line .d { flex-shrink: 0; color: #404040; }
+    .line:hover { text-decoration: underline; }
+    .line.active { background: var(--navy); color: #fff; }
+    .line.active .n, .line.active .d { color: #fff; }
+    .line.no-link { color: #808080; }
+    .line:focus-visible { outline: 1px dotted #000; outline-offset: -1px; }
+
+    .back { display: inline-block; margin-top: 6px; color: #000080; }
+
+    .taskbar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: 34px;
+      background: var(--face);
+      border-top: 2px solid var(--hi);
+      display: flex;
       align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      color: var(--muted);
+      gap: 6px;
+      padding: 3px 4px;
+      z-index: 10;
     }
 
-    .live::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 1.8s ease-in-out infinite;
+    .start {
+      font-weight: 700;
+      padding: 0 10px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid;
+      border-color: var(--hi) var(--dk) var(--dk) var(--hi);
+      color: #000;
+      text-decoration: none;
+      background: var(--face);
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.8); }
+    .task {
+      flex: 1;
+      max-width: 220px;
+      height: 26px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      border: 2px solid;
+      border-color: var(--dk) var(--hi) var(--hi) var(--dk);
+      background: repeating-conic-gradient(#fff 0 25%, var(--face) 0 50%) 0 0 / 2px 2px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .live::before { animation: none; }
-      .vinyl, .cover { transition: none; }
+    .clock {
+      margin-left: auto;
+      padding: 3px 10px;
+      border: 2px solid;
+      border-color: var(--lo) var(--hi) var(--hi) var(--lo);
+      font-size: 12px;
     }
 
-    @media (max-width: 640px) {
-      body { padding: 2rem 1rem 3rem; }
-      .site-title { font-size: 1.7rem; }
-      .escucho { grid-template-columns: 1fr; }
-      .cover-podcast { max-width: 160px; }
+    @media (max-width: 720px) {
+      .desktop { grid-template-columns: 1fr; grid-template-areas: "cd" "sp" "list"; padding: 16px 10px 70px; gap: 16px; }
+      .lines { max-height: 340px; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <header class="site-header">
-      <h1 class="site-title">Escucho</h1>
-      <p class="site-tagline">Un disco, un podcast y una radio que tengo en rotación.</p>
-    </header>
-
-    <section class="escucho">
-      <div class="col">
-        <a class="card" href="https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI" target="_blank" rel="noopener noreferrer">
-          <p class="label">Disco</p>
-          <div class="disc-stage">
-            <span class="vinyl" aria-hidden="true"></span>
-            <span class="cover">
-              <img src="portada-disco.webp" alt="Portada del disco David Gilmour" loading="lazy">
-            </span>
-          </div>
-          <p class="item-title">David Gilmour</p>
-          <p class="item-meta">David Gilmour · 1978</p>
-        </a>
-      </div>
-
-      <div class="col">
-        <a class="card" href="https://open.spotify.com/show/2hmkzUtix0qTqvtpPcMzEL" target="_blank" rel="noopener noreferrer">
-          <p class="label">Podcast</p>
-          <span class="cover cover-podcast">
-            <img src="portada-podcast.webp" alt="Imagen del podcast Radiolab" loading="lazy">
-          </span>
-          <p class="item-title">Radiolab</p>
-          <p class="item-meta">WNYC Studios · Ciencia e historias</p>
-        </a>
-
-        <a class="card" href="https://www.radiofrance.fr/fip" target="_blank" rel="noopener noreferrer">
-          <p class="label">Radio</p>
-          <div class="radio-row">
-            <span class="cover cover-radio">
-              <img src="portada-radio.webp" alt="Logo de FIP" loading="lazy">
-            </span>
-            <div>
-              <p class="item-title">FIP</p>
-              <p class="item-meta">Radio France</p>
-              <span class="live">en vivo</span>
-            </div>
-          </div>
-        </a>
+  <div class="desktop">
+    <section class="win cd" aria-label="Reproductor">
+      <div class="tbar"><span>Reproductor de CD - Discos 2026</span><span class="ctl"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="menu"><span>Disco</span><span>Ver</span><span>Opciones</span><span>Ayuda</span></div>
+      <div class="pane">
+        <div class="lcd">
+          <div class="big" id="time">[--] 00:00</div>
+          <div class="st" id="status">detenido</div>
+        </div>
+        <div class="bar sunk"><div id="prog"></div></div>
+        <div class="row"><label>Artista:</label><div class="field sunk" id="artist">-</div></div>
+        <div class="row"><label>Título:</label><div class="field sunk" id="title">-</div></div>
+        <div class="row"><label></label><a class="btn open" id="open" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Abrir en Spotify ↗</a></div>
       </div>
     </section>
 
-    <a href="../" class="back-link">← Volver a Mesa de entrada</a>
-  </main>
+    <section class="win sp" aria-label="Spotify">
+      <div class="tbar"><span>Spotify</span><span class="ctl"><b>_</b><b>×</b></span></div>
+      <div class="pane">
+        <div id="embed-iframe"></div>
+        <p class="note">Reproductor oficial de Spotify: tocá un disco de la lista y se carga acá.</p>
+      </div>
+    </section>
+
+    <section class="win list" aria-label="Lista de canciones">
+      <div class="tbar"><span>discos2026.txt - Bloc de notas</span><span class="ctl"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="menu"><span>Archivo</span><span>Edición</span><span>Formato</span><span>Ayuda</span></div>
+      <div class="notepad sunk"><ul class="lines" id="lines"></ul></div>
+    </section>
+  </div>
+
+  <div class="taskbar">
+    <a class="start" href="../">◢ Inicio</a>
+    <div class="task" id="task">Escuché en 2026</div>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <script>
+    // En "link" pegá el enlace de Spotify de cada disco (Compartir > Copiar enlace).
+    // Los que no tienen link se ven en gris y el reproductor las saltea.
+    const TRACKS = [
+ {
+  "title": "David Gilmour",
+  "artist": "David Gilmour",
+  "year": "1978",
+  "link": "https://open.spotify.com/album/1mB3W1RMqjFGLSvJNOfGPI"
+ },
+ {
+  "title": "Gettin' Around",
+  "artist": "Dexter Gordon",
+  "year": "1966",
+  "link": "https://open.spotify.com/album/1kKp5dSbveAtH9KmuGP6z9"
+ },
+ {
+  "title": "Careless Love",
+  "artist": "Madeleine Peyroux",
+  "year": "2004",
+  "link": "https://open.spotify.com/album/6uM6gYQpvDk8mF1GMy4uPs"
+ },
+ {
+  "title": "Acoustic Sessions",
+  "artist": "Liam Gallagher",
+  "year": "2020",
+  "link": "https://open.spotify.com/album/7ysbA7zuaHU2AA7ybLdYd9"
+ },
+ {
+  "title": "Paradise Now",
+  "artist": "Obongjayar",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/6Yzu9wAkkxRUpEGyVpun81"
+ },
+ {
+  "title": "Dans cent ans",
+  "artist": "Flavien Berger",
+  "year": "2023",
+  "link": "https://open.spotify.com/album/5GbVEUDKSF372hQLZMcbUb"
+ },
+ {
+  "title": "Flowers",
+  "artist": "Durand Jones & The …",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/7zyILGPU1W58PNTgEgRNvO"
+ },
+ {
+  "title": "Camelot",
+  "artist": "Jennifer Castle",
+  "year": "2024",
+  "link": "https://open.spotify.com/album/6qUilAlub4QjgEXjxMwQaS"
+ },
+ {
+  "title": "Weirdo",
+  "artist": "Emma-Jean Thackray",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/1VMIAyfBq7OQN5XTgkV1p8"
+ },
+ {
+  "title": "A Matter of Time",
+  "artist": "Laufey",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/5rMOCuiWWbEBcHaKM69Hmv"
+ },
+ {
+  "title": "Darling Blue",
+  "artist": "Marcus King",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/138Q5IZhEaKn49iENE1U3A"
+ },
+ {
+  "title": "Younger Now",
+  "artist": "Miley Cyrus",
+  "year": "2017",
+  "link": "https://open.spotify.com/album/5xG9gJcs9ut3qDWezHUlsX"
+ },
+ {
+  "title": "Sains et saufs",
+  "artist": "Zaz",
+  "year": "2025",
+  "link": "https://open.spotify.com/album/1M3DBg5gnXZB4P80Iagl01"
+ },
+ {
+  "title": "folklore",
+  "artist": "Taylor Swift",
+  "year": "2020",
+  "link": "https://open.spotify.com/album/2fenSS68JI1h4Fo296JfGr"
+ },
+ {
+  "title": "World Music Radio",
+  "artist": "Jon Batiste",
+  "year": "2023",
+  "link": "https://open.spotify.com/album/0cX1ODY38Nd2LuijmfuSjF"
+ }
+];
+
+    const $ = (id) => document.getElementById(id);
+    let controller = null, current = -1, pending = null, advancing = false, playing = false;
+
+    const playable = (i) => Boolean(TRACKS[i] && TRACKS[i].link);
+    const pad = (n) => String(n).padStart(2, "0");
+    const fmt = (ms) => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 60)) + ":" + pad(s % 60); };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function tick() { const d = new Date(); $("clock").textContent = pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+    tick(); setInterval(tick, 30000);
+
+    $("lines").innerHTML = TRACKS.map((t, i) =>
+      `<li><button class="line${t.link ? "" : " no-link"}" type="button" data-i="${i}">
+        <span class="n">${pad(i + 1)}.</span><span class="t">${esc(t.artist)} - ${esc(t.title)}</span><span class="d">${esc(t.year)}</span>
+      </button></li>`).join("");
+
+
+    function showTime(ms) { $("time").textContent = `[${current < 0 ? "--" : pad(current + 1)}] ${fmt(ms || 0)}`; }
+
+    function setActive() {
+      document.querySelectorAll(".line").forEach((el) => el.classList.toggle("active", Number(el.dataset.i) === current));
+      const t = TRACKS[current];
+      $("artist").textContent = t ? t.artist : "-";
+      $("title").textContent = t ? t.title : "-";
+      $("task").textContent = t ? `${t.title} - ${t.artist}` : "Escuché en 2026";
+      const o = $("open");
+      const href = t.link || ("https://open.spotify.com/search/" + encodeURIComponent(t.title + " " + t.artist));
+      o.href = href;
+      o.removeAttribute("aria-disabled");
+      showTime(0);
+    }
+
+    function setStatus(on) {
+      playing = on;
+      $("status").textContent = on ? "reproduciendo" : (current < 0 ? "detenido" : "pausa");
+      $("status").classList.toggle("on", on);
+    }
+
+    function play(i) {
+      if (!playable(i)) {
+        const t = TRACKS[i];
+        window.open("https://open.spotify.com/search/" + encodeURIComponent(t.title + " " + t.artist), "_blank", "noopener");
+        return;
+      }
+      current = i;
+      setActive();
+      if (!controller) { pending = i; return; }
+      advancing = false;
+      controller.loadEntity(TRACKS[i].link);
+      setTimeout(() => controller.play(), 500);
+    }
+
+    $("lines").addEventListener("click", (e) => { const b = e.target.closest(".line"); if (b) play(Number(b.dataset.i)); });
+
+    window.onSpotifyIframeApiReady = (IFrameAPI) => {
+      const first = TRACKS.find((t) => t.link);
+      const options = { width: "100%", height: 152 };
+      if (first) options.url = first.link;
+      IFrameAPI.createController($("embed-iframe"), options, (c) => {
+        controller = c;
+        c.addListener("playback_update", (e) => {
+          const d = e.data;
+          if (!d) return;
+          setStatus(!d.isPaused);
+          showTime(d.position);
+          $("prog").style.width = d.duration > 0 ? Math.min(100, d.position / d.duration * 100) + "%" : "0";
+        });
+        if (pending !== null) { play(pending); pending = null; }
+      });
+    };
+  </script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
